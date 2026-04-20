@@ -90,9 +90,11 @@ export default function Footer() {
 
         </div>
 
+        <div className="footer__divider" aria-hidden="true" />
+
         <div className="footer__bottom">
           <p className="footer__copy">
-            © 2025 Dreams Constructions. Todos los derechos reservados.
+            © {new Date().getFullYear()} Dreams Constructions. Todos los derechos reservados.
           </p>
           <div className="footer__legal">
             <a href="#">Política de privacidad</a>

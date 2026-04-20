@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react';
 import Reveal from './Reveal';
 
 const PROJECTS = [
@@ -27,6 +28,9 @@ export default function Projects() {
         <Reveal className="section-header">
           <p className="section-eyebrow">Nuestro portafolio</p>
           <h2 className="section-title" id="projects-title">Proyectos Destacados</h2>
+          <p className="section-subtitle">
+            Cada proyecto refleja nuestro compromiso con la excelencia y la innovación.
+          </p>
         </Reveal>
 
         <div className="projects-grid">
@@ -43,6 +47,9 @@ export default function Projects() {
                 <div className="project-info">
                   <p className="project-category">{p.category} · {p.year}</p>
                   <h3 className="project-name">{p.name}</h3>
+                  <div className="project-card__view">
+                    Ver proyecto <ArrowUpRight size={14} />
+                  </div>
                 </div>
               </article>
             </Reveal>

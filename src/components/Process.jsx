@@ -1,4 +1,5 @@
 import Reveal from './Reveal';
+import { useInView } from '../hooks/useInView';
 
 const STEPS = [
   { num: '01', title: 'Consulta Inicial',       desc: 'Reunión para entender tu visión, necesidades y presupuesto disponible.' },
@@ -8,6 +9,8 @@ const STEPS = [
 ];
 
 export default function Process() {
+  const [lineRef, lineInView] = useInView(0.1);
+
   return (
     <section id="proceso" className="section" style={{ backgroundColor: 'var(--white)' }}
       aria-labelledby="process-title">
@@ -15,10 +18,15 @@ export default function Process() {
         <Reveal className="section-header">
           <p className="section-eyebrow">Cómo trabajamos</p>
           <h2 className="section-title" id="process-title">Nuestro Proceso</h2>
+          <p className="section-subtitle">
+            Un método probado para garantizar resultados excepcionales en cada etapa.
+          </p>
         </Reveal>
 
-        <div className="process-grid">
-          <div className="process-line" aria-hidden="true" />
+        <div className="process-grid" ref={lineRef}>
+          <div className="process-line" aria-hidden="true">
+            <div className={`process-line__fill${lineInView ? ' process-line__fill--active' : ''}`} />
+          </div>
           {STEPS.map((step, i) => (
             <Reveal key={step.num} delay={i * 120}>
               <div className="process-step">

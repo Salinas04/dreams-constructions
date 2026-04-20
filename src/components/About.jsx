@@ -1,4 +1,4 @@
-import { CheckCircle2, Star } from 'lucide-react';
+import { Check, Star } from 'lucide-react';
 import Reveal from './Reveal';
 
 const WHY_US = [
@@ -16,14 +16,15 @@ export default function About() {
         <div className="about-grid">
           <Reveal>
             <p className="section-eyebrow">¿Por qué elegirnos?</p>
-            <h2 className="section-title" id="about-title" style={{ marginBottom: '36px' }}>
+            <h2 className="section-title" id="about-title" style={{ marginBottom: '40px', textAlign: 'left' }}>
               Calidad que se ve,<br />solidez que se siente
             </h2>
             <ul className="check-list" aria-label="Razones para elegirnos">
               {WHY_US.map((item, i) => (
                 <li key={i} className="check-item">
-                  <CheckCircle2 size={21} color="var(--pink)"
-                    style={{ marginTop: '2px', flexShrink: 0 }} aria-hidden="true" />
+                  <div className="check-item__icon">
+                    <Check size={14} color="var(--pink)" strokeWidth={2.5} aria-hidden="true" />
+                  </div>
                   <p>{item}</p>
                 </li>
               ))}
@@ -32,7 +33,7 @@ export default function About() {
 
           <Reveal delay={160}>
             <blockquote className="testimonial">
-              <div className="testimonial__quote" aria-hidden="true">"</div>
+              <div className="testimonial__quote" aria-hidden="true">&ldquo;</div>
               <p className="testimonial__text">
                 Dreams Constructions transformó completamente nuestra visión. El nivel de detalle,
                 la puntualidad y la calidad de los acabados superaron todas nuestras expectativas.

@@ -1,4 +1,4 @@
-import { Home, Building2, Wrench, Ruler, ClipboardList, MessageSquare } from 'lucide-react';
+import { Home, Building2, Wrench, Ruler, ClipboardList, MessageSquare, ArrowRight } from 'lucide-react';
 import Reveal from './Reveal';
 
 const SERVICES = [
@@ -18,6 +18,9 @@ export default function Services() {
         <Reveal className="section-header">
           <p className="section-eyebrow">Lo que hacemos</p>
           <h2 className="section-title" id="services-title">Nuestros Servicios</h2>
+          <p className="section-subtitle">
+            Soluciones integrales de construcción adaptadas a cada proyecto y necesidad.
+          </p>
         </Reveal>
 
         <div className="services-grid">
@@ -29,6 +32,9 @@ export default function Services() {
                 </div>
                 <h3 className="service-card__title">{title}</h3>
                 <p className="service-card__desc">{desc}</p>
+                <div className="service-card__arrow" aria-hidden="true">
+                  Saber más <ArrowRight size={14} />
+                </div>
               </article>
             </Reveal>
           ))}
