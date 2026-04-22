@@ -1,104 +1,92 @@
 import { Phone, Mail, MapPin } from 'lucide-react';
-import Logo from './Logo';
-import { Instagram, Facebook, Linkedin, Twitter } from './SocialIcons';
-import Reveal from './Reveal';
 
-const SOCIALS = [
-  { Icon: Instagram, label: 'Instagram' },
-  { Icon: Facebook,  label: 'Facebook' },
-  { Icon: Linkedin,  label: 'LinkedIn' },
-  { Icon: Twitter,   label: 'Twitter / X' },
-];
+function IInstagram() {
+  return (
+    <svg width={15} height={15} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+    </svg>
+  );
+}
+function IFacebook() {
+  return (
+    <svg width={15} height={15} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+    </svg>
+  );
+}
+function ILinkedin() {
+  return (
+    <svg width={15} height={15} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect x="2" y="9" width="4" height="12" />
+      <circle cx="4" cy="4" r="2" />
+    </svg>
+  );
+}
 
-const NAV_LINKS = ['Nosotros', 'Servicios', 'Proyectos', 'Proceso', 'Contacto'];
-
-const SERVICES = [
-  'Construcción Residencial',
-  'Obras Comerciales',
-  'Remodelaciones',
-  'Diseño Estructural',
-];
-
-const CONTACT = [
-  { Icon: Phone,  text: '+34 912 345 678',              href: 'tel:+34912345678' },
-  { Icon: Mail,   text: 'info@dreamsconstructions.com', href: 'mailto:info@dreamsconstructions.com' },
-  { Icon: MapPin, text: 'Madrid, España',               href: null },
+const NAV_LINKS = [
+  { id: 'servicios', label: 'Servicios' },
+  { id: 'nosotros',  label: 'Nosotros' },
+  { id: 'proyectos', label: 'Proyectos' },
+  { id: 'proceso',   label: 'Proceso' },
+  { id: 'contacto',  label: 'Contacto' },
 ];
 
 export default function Footer() {
   return (
-    <footer id="contacto" className="footer" aria-label="Pie de página">
-      <div className="container">
-        <div className="footer__grid">
+    <footer id="contacto" className="footer">
+      <div className="footer__inner">
+        <div className="footer__top">
 
-          <Reveal>
-            <Logo light />
-            <p className="footer__desc">
+          {/* Brand */}
+          <div className="footer__brand">
+            <span className="footer__brand-name">Dreams Constructions</span>
+            <p>
               Más de 15 años construyendo espacios que transforman vidas.
               Calidad, precisión y pasión en cada proyecto.
             </p>
-            <div className="footer__socials">
-              {SOCIALS.map(({ Icon, label }) => (
-                <button key={label} className="social-btn" aria-label={label}>
-                  <Icon size={15} color="rgba(255,255,255,0.6)" />
-                </button>
-              ))}
-            </div>
-          </Reveal>
+          </div>
 
-          <Reveal delay={100}>
-            <nav aria-label="Navegación footer">
-              <h3 className="footer__col-title">Navegación</h3>
-              <div className="footer__links">
-                {NAV_LINKS.map(link => (
-                  <a key={link} href={`#${link.toLowerCase()}`} className="footer__link">
-                    {link}
-                  </a>
-                ))}
-              </div>
-            </nav>
-          </Reveal>
+          {/* Nav */}
+          <div className="footer__col">
+            <h4>Navegación</h4>
+            {NAV_LINKS.map(l => (
+              <a key={l.id} href={`#${l.id}`}>{l.label}</a>
+            ))}
+          </div>
 
-          <Reveal delay={200}>
-            <div>
-              <h3 className="footer__col-title">Servicios</h3>
-              <div className="footer__links">
-                {SERVICES.map(s => (
-                  <span key={s} className="footer__link" style={{ cursor: 'default' }}>{s}</span>
-                ))}
-              </div>
-            </div>
-          </Reveal>
-
-          <Reveal delay={300}>
-            <address style={{ fontStyle: 'normal' }}>
-              <h3 className="footer__col-title">Contacto</h3>
-              <div className="footer__contact">
-                {CONTACT.map(({ Icon, text, href }) => (
-                  <div key={text} className="footer__contact-item">
-                    <Icon size={15} color="var(--pink)"
-                      style={{ marginTop: '2px', flexShrink: 0 }} aria-hidden="true" />
-                    {href
-                      ? <a href={href} className="footer__contact-text footer__link">{text}</a>
-                      : <span className="footer__contact-text">{text}</span>
-                    }
-                  </div>
-                ))}
-              </div>
-            </address>
-          </Reveal>
+          {/* Contact */}
+          <div className="footer__col">
+            <h4>Contacto</h4>
+            <a href="tel:+34912345678">
+              <Phone size={13} color="var(--pink)" />
+              +34 912 345 678
+            </a>
+            <a href="mailto:info@dreamsconstructions.com">
+              <Mail size={13} color="var(--pink)" />
+              info@dreamsconstructions.com
+            </a>
+            <a href="#">
+              <MapPin size={13} color="var(--pink)" />
+              Madrid, España
+            </a>
+          </div>
 
         </div>
 
-        <div className="footer__divider" aria-hidden="true" />
 
+        {/* Bottom bar */}
         <div className="footer__bottom">
-          <p className="footer__copy">
-            © {new Date().getFullYear()} Dreams Constructions. Todos los derechos reservados.
-          </p>
-          <div className="footer__legal">
-            <a href="#">Política de privacidad</a>
-            <a href="#">Términos de uso</a>
+          <div>© 2026 Dreams Constructions. Todos los derechos reservados.</div>
+          <div>
+            <a href="#">Privacidad</a>
+            <a href="#">Términos</a>
+            <a href="#">Cookies</a>
           </div>
         </div>
       </div>

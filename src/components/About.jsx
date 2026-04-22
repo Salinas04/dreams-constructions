@@ -1,8 +1,8 @@
-import { Check, Star } from 'lucide-react';
+import { Check } from 'lucide-react';
 import Reveal from './Reveal';
 
 const WHY_US = [
-  'Más de 200 proyectos completados exitosamente en toda la región',
+  'Más de 200 proyectos completados en toda la Comunidad de Madrid',
   'Materiales de primera calidad con proveedores certificados',
   'Equipo técnico multidisciplinar con certificaciones internacionales',
   'Transparencia total: presupuestos detallados sin costos ocultos',
@@ -10,47 +10,44 @@ const WHY_US = [
 
 export default function About() {
   return (
-    <section id="nosotros" className="section" style={{ backgroundColor: 'var(--white)' }}
-      aria-labelledby="about-title">
+    <section id="nosotros" className="section about">
       <div className="container">
-        <div className="about-grid">
-          <Reveal>
-            <p className="section-eyebrow">¿Por qué elegirnos?</p>
-            <h2 className="section-title" id="about-title" style={{ marginBottom: '40px', textAlign: 'left' }}>
-              Calidad que se ve,<br />solidez que se siente
+        <div className="about__grid">
+          {/* Visual column */}
+          <Reveal className="about__visual">
+            <div className="about__visual-main" />
+            <div className="about__badge">
+              <strong>15</strong> años transformando Madrid
+            </div>
+            <div className="about__float">
+              <div className="about__float-num">98%</div>
+              <div className="about__float-label">Clientes que nos recomiendan</div>
+              <div className="about__float-bar"><i /></div>
+            </div>
+          </Reveal>
+
+          {/* Body column */}
+          <Reveal delay={120} className="about__body">
+            <p className="eyebrow">02 · ¿Por qué elegirnos?</p>
+            <h2 className="section-title" style={{ marginTop: 20 }}>
+              Calidad que se ve,<br />solidez que <em>se siente</em>
             </h2>
-            <ul className="check-list" aria-label="Razones para elegirnos">
-              {WHY_US.map((item, i) => (
+            <p className="about__intro">
+              No construimos edificios, construimos lugares que se habitan. Cada proyecto
+              pasa por el mismo filtro que nos ha hecho crecer: detalle obsesivo, plazos
+              honestos, comunicación diaria.
+            </p>
+            <ul className="check-list">
+              {WHY_US.map((w, i) => (
                 <li key={i} className="check-item">
                   <div className="check-item__icon">
-                    <Check size={14} color="var(--pink)" strokeWidth={2.5} aria-hidden="true" />
+                    <Check size={13} />
                   </div>
-                  <p>{item}</p>
+                  <p>{w}</p>
+                  <span className="check-item__plus">+</span>
                 </li>
               ))}
             </ul>
-          </Reveal>
-
-          <Reveal delay={160}>
-            <blockquote className="testimonial">
-              <div className="testimonial__quote" aria-hidden="true">&ldquo;</div>
-              <p className="testimonial__text">
-                Dreams Constructions transformó completamente nuestra visión. El nivel de detalle,
-                la puntualidad y la calidad de los acabados superaron todas nuestras expectativas.
-              </p>
-              <footer className="testimonial__author">
-                <div className="testimonial__avatar" aria-hidden="true">MR</div>
-                <div>
-                  <p className="testimonial__name">María Rodríguez</p>
-                  <p className="testimonial__role">CEO · Grupo Meridian</p>
-                </div>
-                <div className="star-row" aria-label="Valoración: 5 estrellas">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} size={13} fill="white" color="white" aria-hidden="true" />
-                  ))}
-                </div>
-              </footer>
-            </blockquote>
           </Reveal>
         </div>
       </div>

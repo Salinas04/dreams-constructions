@@ -1,116 +1,133 @@
-import { useState, useEffect, useCallback } from 'react';
-import { Menu, X } from 'lucide-react';
-import Logo from './Logo';
+import { useState, useEffect } from 'react';
+import { Phone, ArrowUpRight, Menu, X } from 'lucide-react';
 
-const LINKS = [
-  { label: 'Nosotros', href: '#nosotros' },
-  { label: 'Servicios', href: '#servicios' },
-  { label: 'Proyectos', href: '#proyectos' },
-  { label: 'Proceso', href: '#proceso' },
-  { label: 'Contacto', href: '#contacto' },
+const NAV_LINKS = [
+  { id: 'servicios', label: 'Servicios' },
+  { id: 'nosotros',  label: 'Nosotros' },
+  { id: 'proyectos', label: 'Proyectos' },
+  { id: 'proceso',   label: 'Proceso' },
+  { id: 'contacto',  label: 'Contacto' },
 ];
-
-const SECTION_IDS = ['inicio', 'nosotros', 'servicios', 'proyectos', 'proceso', 'contacto'];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState('inicio');
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [activeSection, setActiveSection] = useState('');
 
-  const onScroll = useCallback(() => {
-    setScrolled(window.scrollY > 60);
+  // Lock body scroll when menu is open
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [menuOpen]);
 
-    // Scroll progress
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    setScrollProgress(docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0);
-
-    // Active section detection
-    const scrollY = window.scrollY + 120;
-    for (let i = SECTION_IDS.length - 1; i >= 0; i--) {
-      const el = document.getElementById(SECTION_IDS[i]);
-      if (el && el.offsetTop <= scrollY) {
-        setActiveSection(SECTION_IDS[i]);
-        break;
-      }
-    }
+  // Close on Escape key
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === 'Escape') setMenuOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   }, []);
 
   useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40);
+      const sections = ['inicio', ...NAV_LINKS.map(l => l.id)];
+      for (const id of sections) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const r = el.getBoundingClientRect();
+        if (r.top <= 120 && r.bottom > 120) { setActive(id); break; }
+      }
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
-  }, [onScroll]);
+  }, []);
 
   const close = () => setMenuOpen(false);
 
   return (
     <>
-      <div
-        className="scroll-progress"
-        style={{ width: `${scrollProgress}%` }}
-        role="progressbar"
-        aria-valuenow={Math.round(scrollProgress)}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-label="Progreso de lectura"
-      />
-
-      <header className={`navbar ${scrolled ? 'navbar--scrolled' : 'navbar--top'}`} role="banner">
+      <header className={`navbar ${scrolled ? 'navbar--scrolled' : 'navbar--top'}`}>
         <div className="navbar__inner">
-          <Logo light={!scrolled} />
+          {/* Brand */}
+          <a href="#inicio" className="brand">
+            <img
+              src="/Dreams logo.png"
+              alt="Dreams Constructions"
+              style={{
+                height: '60px',
+                width: 'auto',
+                filter: scrolled ? 'none' : 'brightness(0) invert(1)',
+                transition: 'filter 0.35s',
+              }}
+            />
+          </a>
 
+          {/* Desktop nav */}
           <nav className="navbar__links" aria-label="Navegación principal">
-            {LINKS.map(({ label, href }) => (
+            {NAV_LINKS.map(l => (
               <a
-                key={label}
-                href={href}
-                className={`nav-link${activeSection === href.slice(1) ? ' nav-link--active' : ''}`}
-                style={{ color: scrolled ? 'var(--text)' : 'rgba(255,255,255,0.85)' }}
+                key={l.id}
+                href={`#${l.id}`}
+                className={`nav-link ${active === l.id ? 'active' : ''}`}
               >
-                {label}
+                {l.label}
               </a>
             ))}
-            <a href="#contacto">
-              <button className="btn btn--primary">Solicitar Presupuesto</button>
-            </a>
           </nav>
 
-          <button
-            className="hamburger"
-            onClick={() => setMenuOpen(v => !v)}
-            aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
-          >
-            {menuOpen
-              ? <X size={26} color={scrolled ? 'var(--text)' : '#fff'} />
-              : <Menu size={26} color={scrolled ? 'var(--text)' : '#fff'} />
-            }
-          </button>
-        </div>
-
-        {menuOpen && (
-          <nav id="mobile-menu" className="navbar__mobile" aria-label="Menú móvil">
-            {LINKS.map(({ label, href }) => (
-              <a
-                key={label}
-                href={href}
-                className={`nav-link${activeSection === href.slice(1) ? ' nav-link--active' : ''}`}
-                style={{ color: 'var(--text)', fontSize: '0.95rem' }}
-                onClick={close}
-              >
-                {label}
-              </a>
-            ))}
-            <a href="#contacto" onClick={close}>
-              <button className="btn btn--primary" style={{ padding: '12px 24px' }}>
-                Solicitar Presupuesto
+          {/* CTA area */}
+          <div className="navbar__cta">
+            <a href="tel:+34912345678" className="nav-phone">
+              <Phone size={13} /> +34 912 345 678
+            </a>
+            <a href="#contacto">
+              <button className="btn btn--primary" style={{ padding: '11px 20px' }}>
+                <span>Contacto</span>
+                <ArrowUpRight size={13} />
               </button>
             </a>
-          </nav>
-        )}
+            <button
+              className="hamburger"
+              onClick={() => setMenuOpen(v => !v)}
+              aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
+              aria-expanded={menuOpen}
+            >
+              {menuOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
+        </div>
       </header>
+
+      {/* Mobile menu — portal-style overlay outside header */}
+      {menuOpen && (
+        <div className="navbar__mobile" role="dialog" aria-modal="true" aria-label="Menú móvil">
+          <nav className="mobile-menu__links">
+            {NAV_LINKS.map((l, i) => (
+              <a
+                key={l.id}
+                href={`#${l.id}`}
+                className="mobile-link"
+                onClick={close}
+              >
+                {l.label}
+                <em>0{i + 1}</em>
+              </a>
+            ))}
+          </nav>
+
+          <div className="mobile-menu__footer">
+            <a href="tel:+34912345678" className="mobile-menu__phone">
+              +34 912 345 678
+            </a>
+            <a href="#contacto" onClick={close}>
+              <button className="btn btn--primary" style={{ width: '100%', justifyContent: 'center', padding: '14px' }}>
+                Contacto
+              </button>
+            </a>
+          </div>
+        </div>
+      )}
     </>
   );
 }

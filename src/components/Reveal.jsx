@@ -1,22 +1,32 @@
-import { useInView } from '../hooks/useInView';
+import { useRef, useState, useEffect } from 'react';
 
-/**
- * Wraps children with a scroll-triggered fade-up (or scale) animation.
- * @param {number} delay - stagger delay in ms
- * @param {boolean} scale - use scale animation instead of fade-up
- */
-export default function Reveal({ children, className = '', delay = 0, scale = false, style = {}, ...props }) {
-  const [ref, inView] = useInView();
-  const animClass = scale ? 'reveal-scale' : 'reveal';
+export default function Reveal({ children, delay = 0, as: As = 'div', className = '', style = {}, ...rest }) {
+  const ref = useRef(null);
+  const [shown, setShown] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { setShown(true); io.disconnect(); }
+    }, { threshold: 0.12 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   return (
-    <div
+    <As
       ref={ref}
-      className={`${animClass}${inView ? ' in-view' : ''} ${className}`}
-      style={{ '--reveal-delay': `${delay}ms`, ...style }}
-      {...props}
+      className={className}
+      style={{
+        opacity: shown ? 1 : 0,
+        transform: shown ? 'translateY(0)' : 'translateY(28px)',
+        transition: `opacity 0.8s cubic-bezier(0.22,1,0.36,1) ${delay}ms, transform 0.8s cubic-bezier(0.22,1,0.36,1) ${delay}ms`,
+        ...style,
+      }}
+      {...rest}
     >
       {children}
-    </div>
+    </As>
   );
 }

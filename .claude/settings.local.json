@@ -1,7 +1,15 @@
 {
   "permissions": {
     "allow": [
-      "Bash(npm run:*)"
+      "Bash(npm run:*)",
+      "Bash(cp /c/Users/anton/Desktop/src/index.css /c/Users/anton/Desktop/dreams-constructions/src/index.css)",
+      "Bash(cp /c/Users/anton/Desktop/src/components/Navbar.jsx /c/Users/anton/Desktop/dreams-constructions/src/components/Navbar.jsx)",
+      "Bash(cp /c/Users/anton/Desktop/src/components/Hero.jsx /c/Users/anton/Desktop/dreams-constructions/src/components/Hero.jsx)",
+      "Bash(cp /c/Users/anton/Desktop/src/components/Services.jsx /c/Users/anton/Desktop/dreams-constructions/src/components/Services.jsx)",
+      "Bash(cp /c/Users/anton/Desktop/src/components/About.jsx /c/Users/anton/Desktop/dreams-constructions/src/components/About.jsx)",
+      "Bash(ls:*)",
+      "Bash(cd /tmp)",
+      "Bash(unzip -o \"/c/Users/anton/Desktop/landing-page1-86qf.vercel.app_.zip\" -d landing-page)"
     ]
   }
 }

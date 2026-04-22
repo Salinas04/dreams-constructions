@@ -1,41 +1,61 @@
+import { useState } from 'react';
 import Reveal from './Reveal';
-import { useInView } from '../hooks/useInView';
 
 const STEPS = [
-  { num: '01', title: 'Consulta Inicial',       desc: 'Reunión para entender tu visión, necesidades y presupuesto disponible.' },
-  { num: '02', title: 'Diseño y Planificación', desc: 'Elaboramos planos, renders 3D y cronograma detallado del proyecto.' },
-  { num: '03', title: 'Ejecución',              desc: 'Construcción con materiales premium y supervisión técnica permanente.' },
-  { num: '04', title: 'Entrega Final',          desc: 'Inspección, documentación completa y garantía post-obra incluida.' },
+  { n: '01', title: 'Consulta inicial',       desc: 'Reunión para entender tu visión, necesidades y presupuesto. Te escuchamos antes de proponer nada.',                 tags: ['Brief', 'Presupuesto', 'Alcance'] },
+  { n: '02', title: 'Diseño y planificación', desc: 'Elaboramos planos técnicos, renders 3D fotorrealistas y cronograma detallado del proyecto completo.',               tags: ['Planos', 'Render 3D', 'Cronograma'] },
+  { n: '03', title: 'Ejecución',              desc: 'Construcción con materiales premium y supervisión técnica permanente. Reportes semanales en tu móvil.',              tags: ['Obra', 'Supervisión', 'Seguimiento'] },
+  { n: '04', title: 'Entrega final',          desc: 'Inspección minuciosa, documentación completa y garantía post-obra de dos años incluida.',                           tags: ['QA', 'Documentación', 'Garantía'] },
 ];
 
 export default function Process() {
-  const [lineRef, lineInView] = useInView(0.1);
+  const [active, setActive] = useState(0);
 
   return (
-    <section id="proceso" className="section" style={{ backgroundColor: 'var(--white)' }}
-      aria-labelledby="process-title">
-      <div className="container" style={{ maxWidth: '1100px' }}>
-        <Reveal className="section-header">
-          <p className="section-eyebrow">Cómo trabajamos</p>
-          <h2 className="section-title" id="process-title">Nuestro Proceso</h2>
-          <p className="section-subtitle">
-            Un método probado para garantizar resultados excepcionales en cada etapa.
-          </p>
-        </Reveal>
-
-        <div className="process-grid" ref={lineRef}>
-          <div className="process-line" aria-hidden="true">
-            <div className={`process-line__fill${lineInView ? ' process-line__fill--active' : ''}`} />
-          </div>
-          {STEPS.map((step, i) => (
-            <Reveal key={step.num} delay={i * 120}>
-              <div className="process-step">
-                <div className="process-num" aria-hidden="true">{step.num}</div>
-                <h3 className="process-step__title">{step.title}</h3>
-                <p className="process-step__desc">{step.desc}</p>
+    <section id="proceso" className="section process">
+      <div className="container">
+        <div className="process__inner">
+          {/* Sticky left panel */}
+          <Reveal className="process__sticky">
+            <p className="eyebrow">05 · Cómo trabajamos</p>
+            <h2 className="section-title" style={{ marginTop: 20 }}>
+              Un proceso<br /><em>predecible</em>
+            </h2>
+            <p style={{ marginTop: 24, color: 'var(--muted)', lineHeight: 1.7, fontSize: '1rem' }}>
+              Cuatro fases claras. Cada una con entregables concretos, fechas firmes y un
+              responsable nombrado. Sin improvisación.
+            </p>
+            {/* Progress bar */}
+            <div style={{ marginTop: 32, display: 'flex', gap: 12, alignItems: 'center', fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--muted)' }}>
+              <span>Fase {String(active + 1).padStart(2, '0')} / 04</span>
+              <div style={{ flex: 1, height: 2, background: 'var(--line)', borderRadius: 999, overflow: 'hidden' }}>
+                <div style={{
+                  width: `${((active + 1) / STEPS.length) * 100}%`,
+                  height: '100%',
+                  background: 'var(--pink)',
+                  transition: 'width 0.5s cubic-bezier(0.22,1,0.36,1)',
+                }} />
               </div>
-            </Reveal>
-          ))}
+            </div>
+          </Reveal>
+
+          {/* Steps */}
+          <Reveal delay={100} className="process__steps">
+            {STEPS.map((s, i) => (
+              <div
+                key={s.n}
+                className={`process-step ${active === i ? 'active' : ''}`}
+                onClick={() => setActive(i)}
+                onMouseEnter={() => setActive(i)}
+              >
+                <div className="process-num">{s.n}</div>
+                <div className="process-body">
+                  <h3 className="process-title">{s.title}</h3>
+                  <p className="process-desc">{s.desc}</p>
+                </div>
+              </div>
+            ))}
+          </Reveal>
         </div>
       </div>
     </section>
